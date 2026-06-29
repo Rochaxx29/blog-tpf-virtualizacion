@@ -1,0 +1,30 @@
+[mysqld]
+# ============================================================
+# MariaDB tuning - CT DB Proxmox LXC
+# CT DB: 192.168.100.201, 128 MB RAM
+# ============================================================
+
+innodb_buffer_pool_size = 16M
+innodb_log_buffer_size  = 1M
+innodb_log_file_size    = 4M
+
+max_connections    = 10
+thread_cache_size  = 2
+
+key_buffer_size      = 1M
+query_cache_size     = 0
+query_cache_type     = 0
+table_open_cache     = 16
+sort_buffer_size     = 256K
+read_buffer_size     = 256K
+read_rnd_buffer_size = 256K
+join_buffer_size     = 256K
+tmp_table_size       = 4M
+max_heap_table_size  = 4M
+
+skip-log-bin
+performance_schema = OFF
+
+# Escuchar solo en la IP interna del CT DB.
+bind-address = 192.168.100.201
+port         = 3306

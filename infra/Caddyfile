@@ -1,0 +1,26 @@
+# ============================================================
+# Caddyfile - CT Blog Proxmox LXC
+# Blog: 192.168.100.200
+# ============================================================
+
+:80 {
+    handle /static/* {
+        root * /var/www/blog
+        file_server
+    }
+
+    handle {
+        reverse_proxy 127.0.0.1:8000
+    }
+
+    request_body {
+        max_size 2MB
+    }
+
+    log {
+        output file /var/log/caddy/access.log {
+            roll_size 1mb
+            roll_keep 2
+        }
+    }
+}

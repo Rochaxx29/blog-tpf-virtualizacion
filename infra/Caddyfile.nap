@@ -1,0 +1,33 @@
+# ============================================================
+# Caddyfile - CT Blog Debian (ENTORNO: NAP)
+# El reverse proxy externo de la NAP debe apuntar a:
+#     http://<IP_CT_BLOG_NAP>:80
+# Dentro del CT, Caddy publica :80 y proxy a Go en localhost:8000.
+# ============================================================
+
+:80 {
+    # El blog se publica bajo https://nap.frt.utn.edu.ar/44189119/. Si el proxy
+    # externo reenvia el prefijo al contenedor, lo quitamos aca; si ya lo quito,
+    # esta directiva no hace nada. Asi funciona en ambos casos.
+    uri strip_prefix /44189119
+
+    handle /static/* {
+        root * /var/www/blog
+        file_server
+    }
+
+    handle {
+        reverse_proxy 127.0.0.1:8000
+    }
+
+    request_body {
+        max_size 2MB
+    }
+
+    log {
+        output file /var/log/caddy/access.log {
+            roll_size 1mb
+            roll_keep 2
+        }
+    }
+}

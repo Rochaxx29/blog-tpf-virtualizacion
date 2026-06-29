@@ -1,0 +1,15 @@
+[Unit]
+Description=Blog Personal Go - TPF Virtualizacion (NAP Debian)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/blog
+EnvironmentFile=/etc/blog/blog.env
+ExecStart=/var/www/blog/blog
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

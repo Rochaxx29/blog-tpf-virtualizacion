@@ -1,0 +1,31 @@
+#!/sbin/openrc-run
+# ============================================================
+# Servicio OpenRC - Blog Go
+# CT Blog: 192.168.100.200
+# CT DB:   192.168.100.201
+# ============================================================
+
+name="blog"
+description="Blog Personal Go - TPF Virtualizacion"
+
+command="/var/www/blog/blog"
+command_background="yes"
+pidfile="/run/${RC_SVCNAME}.pid"
+output_log="/var/log/blog.log"
+error_log="/var/log/blog-error.log"
+directory="/var/www/blog"
+
+# MariaDB corre en el CT DB y solo permite acceso desde este CT Blog.
+export DB_DSN="bloguser:TPFblog2026@tcp(192.168.100.201:3306)/blog_db?parseTime=true&charset=utf8mb4"
+
+# La app Go escucha solo en localhost; Caddy expone el puerto 80.
+export LISTEN_ADDR="127.0.0.1:8000"
+
+# Credenciales del autor para administrar la bitacora (login, publicar, borrar).
+# Cambiar estos valores antes de la entrega final.
+export ADMIN_USER="44189119"
+export ADMIN_PASSWORD="Admin587"
+
+depend() {
+    need net
+}

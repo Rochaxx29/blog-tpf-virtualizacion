@@ -1,0 +1,38 @@
+# ============================================================
+# .gitignore — Blog Personal TPF
+# ============================================================
+
+# Binario local de Windows (build de prueba, no se despliega)
+blog/blog.exe
+
+# Nota: el binario Linux (blog/blog), la foto y el informe SI se versionan
+# a proposito, para que el contenedor los obtenga con `git pull` sin necesidad
+# de compilar ni instalar toolchain en el servidor.
+
+# Tooling local (no forma parte del proyecto)
+.claude/
+.agents/
+
+# Dependencias de Go (se regeneran con go mod tidy)
+blog/vendor/
+.gocache/
+
+# Dependencias frontend (se regeneran con npm install)
+blog/frontend/node_modules/
+
+# Variables de entorno locales (si se usa un .env)
+.env
+*.env
+
+# Logs
+*.log
+
+# Archivos temporales de Windows
+Thumbs.db
+desktop.ini
+
+# Archivos de editores
+.vscode/
+.idea/
+*.swp
+*.swo

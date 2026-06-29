@@ -1,0 +1,76 @@
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Bitacora tecnica - papel frio + tinta pino + margen rojo */
+    --background: 75 13% 95%;
+    --foreground: 158 22% 14%;
+    --card: 60 20% 99%;
+    --card-foreground: 158 22% 14%;
+    --primary: 158 22% 14%;
+    --primary-foreground: 75 13% 96%;
+    --secondary: 75 12% 90%;
+    --secondary-foreground: 158 22% 14%;
+    --muted: 75 12% 91%;
+    --muted-foreground: 158 10% 40%;
+    --accent: 7 60% 41%;
+    --accent-foreground: 75 13% 96%;
+    --border: 80 14% 85%;
+    --input: 80 14% 80%;
+    --ring: 7 60% 41%;
+    --highlighter: 58 76% 62%;
+    --radius: 0.2rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: 0;
+  }
+
+  /* La Fraunces se setea apretada y con eje optico alto para titulos */
+  h1, h2, h3, .font-display {
+    font-family: "Fraunces Variable", Georgia, "Times New Roman", serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  /* Etiqueta de campo: anotaciones tipo "DNI ......... valor" */
+  .field-label {
+    @apply font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground;
+  }
+
+  /* Regla de margen roja: firma visual del cuaderno */
+  .margin-rule {
+    @apply relative pl-5;
+  }
+  .margin-rule::before {
+    content: "";
+    @apply absolute left-0 top-0 bottom-0 w-px bg-accent/70;
+  }
+
+  /* Separador punteado entre registros */
+  .log-divider {
+    @apply h-px w-full;
+    background-image: linear-gradient(
+      to right,
+      hsl(var(--border)) 0 6px,
+      transparent 6px 12px
+    );
+    background-size: 12px 1px;
+    background-repeat: repeat-x;
+  }
+}
